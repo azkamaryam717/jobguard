@@ -10,42 +10,54 @@ st.set_page_config(page_title="JobGuard", page_icon="🛡️", layout="centered"
 
 CSS = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=DM+Sans:wght@400;500;700&display=swap');
-:root{--ink:#101c33;--paper:#ffffff;--bg:#e8edf3;--line:#c5d0de;--red:#c8102e;--green:#0b7a6b;--amber:#d9a21b;}
-html,body,[class*="css"]{font-family:'DM Sans',sans-serif;color:var(--ink);}
-.stApp{background-color:var(--bg);
- background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
- background-size:36px 36px;background-position:-1px -1px;}
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap');
+html,body,[class*="css"]{font-family:'DM Sans',sans-serif;}
+.stApp{background:#05040b radial-gradient(ellipse at 50% 20%,rgba(124,58,237,.25),transparent 55%);}
 #MainMenu,footer,header{visibility:hidden;}
-.block-container{max-width:720px;padding-top:2.4rem;}
-.hero h1{font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:3.1rem;line-height:1.02;margin:0 0 .6rem;letter-spacing:-.02em;color:var(--ink);}
-.hero p{font-size:1.08rem;max-width:34rem;margin:0 0 1.4rem;color:#3b4a66;}
-div[data-testid="stVerticalBlockBorderWrapper"]{background:var(--paper);border:1px solid var(--ink)!important;border-radius:6px;box-shadow:7px 7px 0 rgba(16,28,51,.12);}
-.stTextInput input,.stTextArea textarea{border-radius:4px!important;border:1px solid var(--line)!important;background:#f8fafc!important;color:var(--ink)!important;}
-.stTextInput input:focus,.stTextArea textarea:focus{border-color:var(--ink)!important;box-shadow:0 0 0 2px rgba(16,28,51,.15)!important;}
-.stButton>button{border-radius:4px;border:1px solid var(--ink);background:var(--paper);color:var(--ink);font-weight:700;transition:transform .15s,box-shadow .15s;}
-.stButton>button:hover{transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink);border-color:var(--ink);color:var(--ink);}
-.stButton>button[kind="primary"]{background:var(--ink);color:#fff;padding:.65rem 1rem;font-size:1.05rem;}
-.stButton>button[kind="primary"]:hover{color:#fff;box-shadow:4px 4px 0 var(--red);}
-.scan{position:relative;overflow:hidden;background:var(--paper);border:1px solid var(--ink);border-radius:6px;padding:22px 24px 14px;box-shadow:7px 7px 0 rgba(16,28,51,.12);}
-.scan .bar{height:10px;border-radius:5px;background:#e3e9f1;margin:14px 0;}
-.scan .cap{font-weight:700;margin-bottom:6px;}
-.scan .beam{position:absolute;left:0;right:0;top:0;height:3px;background:var(--red);box-shadow:0 0 18px 4px rgba(200,16,46,.4);animation:sweep 1s ease-in-out infinite alternate;}
-@keyframes sweep{from{top:0}to{top:100%}}
-.result{background:var(--paper);border:1px solid var(--ink);border-radius:6px;padding:26px 28px;box-shadow:7px 7px 0 rgba(16,28,51,.12);}
-.stamp{display:inline-block;border:4px solid var(--c);outline:2px solid var(--c);outline-offset:3px;color:var(--c);padding:6px 20px;border-radius:6px;
- font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:2rem;letter-spacing:.05em;transform:rotate(-6deg);animation:slam .55s cubic-bezier(.2,1.5,.4,1) .1s both;}
-@keyframes slam{0%{opacity:0;transform:rotate(-6deg) scale(2.8)}60%{opacity:1;transform:rotate(-6deg) scale(.93)}100%{opacity:1;transform:rotate(-6deg) scale(1)}}
-.result h3{font-family:'Bricolage Grotesque',sans-serif;font-size:1.35rem;margin:20px 0 4px;}
-.result p{margin:0 0 18px;color:#3b4a66;}
-.meter{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,var(--green),var(--amber),var(--red));margin:10px 0 6px;}
-.dot{position:absolute;top:50%;left:var(--w);width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ink);transform:translate(-50%,-50%);animation:slide 1.3s cubic-bezier(.2,1,.3,1) .5s both;}
+.block-container{max-width:900px;padding-top:1.4rem;}
+label p,[data-testid="stWidgetLabel"] p,.stCheckbox p,.stMarkdown p{color:#d9d6f0!important;}
+.nav{display:flex;justify-content:space-between;align-items:center;padding:2px 0 8px;}
+.nav b{font:700 1.3rem 'Space Grotesk',sans-serif;color:#fff;}
+.nav span{color:#a9a5c4;font-size:.9rem;}
+.stage{position:relative;height:470px;perspective:1000px;overflow:hidden;}
+.headline{position:absolute;left:0;top:44px;max-width:340px;z-index:4;margin:0;font:700 2.6rem/1.05 'Space Grotesk',sans-serif;letter-spacing:-.02em;color:#fff;text-shadow:0 2px 24px #000;}
+.blurb{position:absolute;right:0;bottom:14px;max-width:250px;z-index:4;margin:0;font-size:.9rem;line-height:1.45;color:#b9b5d6;}
+.orb{position:absolute;left:50%;top:50%;width:250px;height:250px;margin:-125px 0 0 -125px;border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2) 48%,var(--c3) 100%);
+ box-shadow:0 0 100px 24px var(--glow),inset -20px -24px 60px rgba(0,0,0,.45);
+ animation:morph 9s ease-in-out infinite;transition:background 1s;}
+.orb::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:overlay;
+ background:conic-gradient(from 0deg,rgba(255,255,255,.6),transparent 20%,rgba(255,255,255,.35) 42%,transparent 62%,rgba(255,255,255,.5) 82%,transparent);
+ animation:spin 14s linear infinite;}
+@keyframes morph{0%,100%{border-radius:50%}33%{border-radius:56% 44% 52% 48%/46% 54% 46% 54%}66%{border-radius:46% 54% 44% 56%/54% 46% 56% 44%}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes throb{from{transform:scale(.95)}to{transform:scale(1.07)}}
+.ring{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);transform:var(--t);transform-style:preserve-3d;}
+.spin{position:relative;width:100%;height:100%;border-radius:50%;border:1px solid rgba(255,255,255,.22);animation:spin var(--d) linear infinite var(--dir,normal);}
+.bead{position:absolute;left:50%;top:50%;width:15px;height:15px;margin:-7px 0 0 -7px;border-radius:50%;transform:rotate(var(--a)) translateX(var(--r));
+ background:radial-gradient(circle at 30% 28%,#fff,rgba(255,255,255,.55) 30%,var(--c2) 85%);box-shadow:0 0 14px var(--c1);}
+.stage.scan .spin{animation-duration:3.5s;}
+.stage.scan .orb{animation:morph 2s ease-in-out infinite,throb .7s ease-in-out infinite alternate;}
+div[data-testid="stVerticalBlockBorderWrapper"]{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14)!important;border-radius:18px;}
+.stTextInput input,.stTextArea textarea{background:rgba(255,255,255,.06)!important;color:#fff!important;border:1px solid rgba(255,255,255,.16)!important;border-radius:10px!important;}
+.stTextInput input:focus,.stTextArea textarea:focus{border-color:#a78bfa!important;box-shadow:0 0 0 2px rgba(167,139,250,.35)!important;}
+.stButton>button{border-radius:10px;border:1px solid rgba(255,255,255,.28);background:transparent;color:#fff;font-weight:700;transition:transform .15s,box-shadow .15s;}
+.stButton>button:hover{transform:translateY(-2px);border-color:#a78bfa;color:#fff;}
+.stButton>button[kind="primary"]{background:#7c3aed;border-color:#7c3aed;padding:.65rem 1rem;font-size:1.05rem;}
+.stButton>button[kind="primary"]:hover{box-shadow:0 8px 30px rgba(124,58,237,.6);}
+.result{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:18px;padding:26px 28px;margin-top:18px;}
+.verdict{font:700 2.3rem 'Space Grotesk',sans-serif;color:var(--vc);text-shadow:0 0 30px var(--vc);animation:pop .55s cubic-bezier(.2,1.5,.4,1) both;}
+@keyframes pop{from{opacity:0;transform:scale(1.35)}to{opacity:1;transform:scale(1)}}
+.result h3{font:700 1.15rem 'Space Grotesk',sans-serif;color:#fff;margin:10px 0 4px;}
+.result p{margin:0 0 18px;color:#b9b5d6;}
+.meter{position:relative;height:10px;border-radius:99px;background:linear-gradient(90deg,#14b8a6,#eab308,#e11d48);margin:10px 0 6px;}
+.dot{position:absolute;top:50%;left:var(--w);width:22px;height:22px;border-radius:50%;background:#fff;box-shadow:0 0 18px #fff;transform:translate(-50%,-50%);animation:slide 1.3s cubic-bezier(.2,1,.3,1) .4s both;}
 @keyframes slide{from{left:0%}to{left:var(--w)}}
-.scale{display:flex;justify-content:space-between;font-size:.82rem;color:#5a6881;}
-.chips{margin-top:18px;}
-.chip{display:inline-block;border:1.5px solid var(--red);color:var(--red);border-radius:99px;padding:4px 13px;margin:5px 7px 0 0;font-size:.88rem;font-weight:500;}
-.chip.ok{border-color:var(--green);color:var(--green);}
-.note{font-size:.82rem;color:#5a6881;margin-top:16px;}
+.scale{display:flex;justify-content:space-between;font-size:.82rem;color:#8c88ad;}
+.chip{display:inline-block;border:1px solid #fda4af;color:#fda4af;border-radius:99px;padding:4px 13px;margin:6px 7px 0 0;font-size:.88rem;}
+.chip.ok{border-color:#5eead4;color:#5eead4;}
+.note{font-size:.8rem;color:#8c88ad;margin-top:16px;}
+@media (max-width:640px){.headline{font-size:1.9rem;max-width:230px}.blurb{display:none}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;}}
 </style>
 """
@@ -63,6 +75,38 @@ model = load_model()
 def flat(html: str) -> str:
     return "".join(line.strip() for line in html.splitlines())
 
+
+PAL = {
+    "idle": ("#e9d5ff", "#9333ea", "#2e1065", "rgba(147,51,234,.55)"),
+    "fake": ("#fecdd3", "#e11d48", "#4c0519", "rgba(225,29,72,.55)"),
+    "real": ("#99f6e4", "#0d9488", "#042f2e", "rgba(13,148,136,.55)"),
+}
+
+
+def stage(mode="idle", n=7):
+    c1, c2, c3, glow = PAL.get(mode, PAL["idle"])
+    n1 = (n + 1) // 2
+    n2 = max(n - n1, 1)
+
+    def beads(count, r):
+        return "".join(
+            f'<i class="bead" style="--a:{round(360 * i / count)}deg;--r:{r}px"></i>'
+            for i in range(count))
+
+    scan = " scan" if mode == "scan" else ""
+    return flat(f"""
+    <div class="nav"><b>JobGuard.</b><span>Fake job detector</span></div>
+    <div class="stage{scan}" style="--c1:{c1};--c2:{c2};--c3:{c3};--glow:{glow}">
+    <div class="orb"></div>
+    <div class="ring" style="--s:480px;--t:rotateX(74deg) rotateZ(-20deg);--d:22s"><div class="spin">{beads(n1, 240)}</div></div>
+    <div class="ring" style="--s:390px;--t:rotateX(74deg) rotateZ(24deg);--d:30s;--dir:reverse"><div class="spin">{beads(n2, 195)}</div></div>
+    <h1 class="headline">Spot fake jobs before they spot you.</h1>
+    <p class="blurb">Paste a posting. The model reads it, and every red flag it finds starts to orbit.</p>
+    </div>""")
+
+
+stage_slot = st.empty()
+stage_slot.markdown(stage(), unsafe_allow_html=True)
 
 DEFAULTS = dict(title="", profile="", desc="", req="", ben="", salary="",
                 remote=False, logo=False, quest=False)
@@ -92,12 +136,6 @@ def load_real():
         remote=False, logo=True, quest=True)
 
 
-st.markdown(flat("""
-<div class="hero">
-<h1>Is this job posting real?</h1>
-<p>Paste a listing and JobGuard checks it for the patterns scam postings tend to share.</p>
-</div>"""), unsafe_allow_html=True)
-
 b1, b2 = st.columns(2)
 b1.button("Load a scam example", on_click=load_scam, use_container_width=True)
 b2.button("Load a real example", on_click=load_real, use_container_width=True)
@@ -115,20 +153,18 @@ with st.container(border=True):
     c3.checkbox("Has screening questions", key="quest")
     go = st.button("Check this posting", type="primary", use_container_width=True)
 
+result_slot = st.empty()
+
 if go:
     s = st.session_state
     if not s.desc.strip():
         st.warning("Add a job description first.")
         st.stop()
 
-    slot = st.empty()
-    slot.markdown(flat("""
-    <div class="scan"><div class="beam"></div>
-    <div class="cap">Reading the posting</div>
-    <div class="bar" style="width:92%"></div><div class="bar" style="width:78%"></div>
-    <div class="bar" style="width:85%"></div><div class="bar" style="width:55%"></div>
-    </div>"""), unsafe_allow_html=True)
-    time.sleep(1.4)
+    stage_slot.markdown(stage("scan"), unsafe_allow_html=True)
+    result_slot.markdown('<div class="result"><p style="margin:0">Reading the posting and '
+                         'checking it for scam patterns...</p></div>', unsafe_allow_html=True)
+    time.sleep(1.8)
 
     text = " ".join([s.title, s.profile, s.desc, s.req, s.ben])
     row = pd.DataFrame([{
@@ -162,8 +198,11 @@ if go:
     if re.search(r"@|whatsapp|telegram|\+?\d[\d\s\-]{8,}\d", low):
         flags.append("Contact through email, phone or chat app")
 
-    color = "#c8102e" if fake else "#0b7a6b"
-    word = "LIKELY FAKE" if fake else "LIKELY REAL"
+    stage_slot.markdown(stage("fake" if fake else "real", max(3, len(flags))),
+                        unsafe_allow_html=True)
+
+    color = "#fb7185" if fake else "#5eead4"
+    word = "Likely fake" if fake else "Likely real"
     head = ("This posting matches patterns found in scam listings." if fake
             else "No strong scam patterns found.")
     sub = ("Do not share personal details or pay any fee. Check the company independently."
@@ -171,13 +210,13 @@ if go:
     chips = "".join(f'<span class="chip">{f}</span>' for f in flags) or \
         '<span class="chip ok">No common red flags found</span>'
 
-    slot.markdown(flat(f"""
-    <div class="result">
-    <div class="stamp" style="--c:{color}">{word}</div>
+    result_slot.markdown(flat(f"""
+    <div class="result" style="--vc:{color}">
+    <div class="verdict">{word}</div>
     <h3>{head}</h3><p>{sub}</p>
     <div class="meter"><div class="dot" style="--w:{pct}%"></div></div>
     <div class="scale"><span>Low risk</span><span>High risk</span></div>
-    <div class="chips">{chips}</div>
+    <div style="margin-top:14px">{chips}</div>
     <div class="note">The marker shows the model's raw score on a visual scale. It is not a probability.
     Red flags are simple rule checks shown for context. This is an educational tool, not a guarantee.</div>
     </div>"""), unsafe_allow_html=True)
