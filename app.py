@@ -7,6 +7,7 @@ import pandas as pd
 import streamlit as st
 
 st.set_page_config(page_title="JobGuard", page_icon="🛡️", layout="centered")
+
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=DM+Sans:wght@400;500;700&display=swap');
