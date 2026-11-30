@@ -5,7 +5,6 @@ import time
 import joblib
 import pandas as pd
 import streamlit as st
-
 st.set_page_config(page_title="JobGuard", page_icon="🛡️", layout="centered")
 
 CSS = """
