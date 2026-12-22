@@ -16,7 +16,7 @@ PERIOD_TO_MONTH = {"Hour": 160, "Day": 22, "Week": 52 / 12, "Month": 1, "Year": 
 CSS = """
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap');
-:root{--ink:#0b1b33;--muted:#5b6b85;--line:#dbe3ef;--card:#fff;--blue:#2563eb;}
+:root{--ink:#0b1b33;--muted:#5b6b85;--line:#dbe3ef;--card:#fff;--blue:#2563eb;--accent:#2563eb;}
 html,body,[class*="css"]{font-family:'Plus Jakarta Sans',sans-serif;color:var(--ink);}
 .stApp{color-scheme:light;background:radial-gradient(ellipse at 50% 12%,#cfe0ff,transparent 55%),#f3f6fb;}
 #MainMenu,footer,header{visibility:hidden;}
@@ -28,24 +28,25 @@ label p,[data-testid="stWidgetLabel"] p,.stCheckbox p,.stMarkdown p{color:var(--
 .nav .links a{color:var(--muted);text-decoration:none;font-weight:500;margin:0 18px;font-size:.92rem;}
 .nav .links a:hover{color:var(--ink);}
 .nav .cta{background:var(--ink);color:#fff;text-decoration:none;font-weight:700;font-size:.9rem;padding:10px 20px;border-radius:99px;}
-.stage{position:relative;height:clamp(460px,64vh,660px);perspective:1000px;overflow:hidden;--o:clamp(190px,26vh,270px);}
-.headline{position:absolute;top:6px;left:0;right:0;text-align:center;z-index:4;margin:0;font-weight:800;font-size:clamp(1.7rem,3.2vw,2.8rem);line-height:1.08;letter-spacing:-.03em;color:var(--ink);}
-.sub{position:absolute;top:calc(6px + clamp(1.7rem,3.2vw,2.8rem) * 1.25);left:0;right:0;text-align:center;z-index:4;color:var(--muted);font-size:.98rem;}
-.orb{position:absolute;left:50%;top:47%;width:var(--o);height:var(--o);margin:calc(var(--o) / -2) 0 0 calc(var(--o) / -2);border-radius:50%;
- background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2) 52%,var(--c3) 100%);
- box-shadow:0 30px 80px -10px var(--glow),inset -14px -20px 50px rgba(0,0,0,.3);animation:morph 9s ease-in-out infinite;}
-.orb::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:overlay;
- background:conic-gradient(from 0deg,rgba(255,255,255,.7),transparent 20%,rgba(255,255,255,.4) 42%,transparent 62%,rgba(255,255,255,.55) 82%,transparent);animation:spin 14s linear infinite;}
+.stage{position:relative;height:clamp(520px,68vh,700px);display:flex;flex-direction:column;overflow:hidden;--o:clamp(170px,24vh,250px);}
+.scene{position:relative;flex:1;min-height:0;perspective:1000px;}
+.headline{text-align:center;margin:6px 0 0;font-weight:800;font-size:clamp(1.5rem,2.6vw,2.5rem);line-height:1.1;letter-spacing:-.03em;color:var(--ink);}
+.sub{text-align:center;color:var(--muted);font-size:.95rem;margin:6px 0 0;}
+.orb{position:absolute;left:50%;top:50%;width:var(--o);height:var(--o);margin:calc(var(--o) / -2) 0 0 calc(var(--o) / -2);border-radius:50%;
+ background:radial-gradient(circle at 35% 30%,var(--c1),var(--c2) 36%,var(--c3) 100%);
+ box-shadow:0 30px 80px -10px var(--glow),inset -18px -26px 60px rgba(0,0,0,.5);animation:morph 9s ease-in-out infinite;}
+.orb::after{content:"";position:absolute;inset:0;border-radius:inherit;mix-blend-mode:soft-light;
+ background:conic-gradient(from 0deg,rgba(255,255,255,.5),transparent 25%,rgba(255,255,255,.3) 50%,transparent 75%,rgba(255,255,255,.5));animation:spin 14s linear infinite;}
 @keyframes morph{0%,100%{border-radius:50%}33%{border-radius:56% 44% 52% 48%/46% 54% 46% 54%}66%{border-radius:46% 54% 44% 56%/54% 46% 56% 44%}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes throb{from{transform:scale(.95)}to{transform:scale(1.07)}}
-.ring{position:absolute;left:50%;top:47%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);transform:var(--t);transform-style:preserve-3d;}
+.ring{position:absolute;left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s) / -2) 0 0 calc(var(--s) / -2);transform:var(--t);transform-style:preserve-3d;}
 .spin{position:relative;width:100%;height:100%;border-radius:50%;border:1px solid rgba(11,27,51,.18);animation:spin var(--d) linear infinite var(--dir,normal);}
-.bead{position:absolute;left:50%;top:50%;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;transform:rotate(var(--a)) translateX(var(--r));
+.bead{position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8px 0 0 -8px;border-radius:50%;transform:rotate(var(--a)) translateX(var(--r));
  background:radial-gradient(circle at 30% 28%,#fff,var(--c1) 40%,var(--c2) 95%);box-shadow:0 4px 10px rgba(11,27,51,.35);}
 .stage.scan .spin{animation-duration:3.5s;}
 .stage.scan .orb{animation:morph 2s ease-in-out infinite,throb .7s ease-in-out infinite alternate;}
-.vbox{position:absolute;left:0;right:0;bottom:0;text-align:center;z-index:4;}
+.vbox{text-align:center;padding:4px 0 6px;}
 .verdict{font-weight:800;font-size:1.9rem;letter-spacing:-.02em;color:var(--vc);animation:pop .55s cubic-bezier(.2,1.5,.4,1) both;}
 @keyframes pop{from{opacity:0;transform:scale(1.3)}to{opacity:1;transform:scale(1)}}
 .vsub{color:var(--muted);font-size:.88rem;margin:2px auto 8px;max-width:440px;}
@@ -70,7 +71,7 @@ div[data-baseweb="select"] *{color:var(--ink)!important;}
 .stTextInput input:focus,.stTextArea textarea:focus{border-color:var(--blue)!important;box-shadow:0 0 0 2px rgba(37,99,235,.25)!important;}
 .stButton>button{border-radius:12px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;}
 .stButton>button:hover{border-color:var(--blue);color:var(--blue);transform:translateY(-1px);}
-.stButton>button[kind="primary"]{background:linear-gradient(90deg,#2563eb,#1d4ed8);border:0;color:#fff;padding:.6rem 1rem;}
+.stButton>button[kind="primary"]{background:var(--accent);border:0;color:#fff;padding:.6rem 1rem;}
 .stButton>button[kind="primary"]:hover{color:#fff;box-shadow:0 10px 26px rgba(37,99,235,.45);}
 .eyebrow{color:var(--blue);font-weight:800;font-size:.78rem;letter-spacing:.08em;margin:46px 0 4px;}
 .sec{font-weight:800;font-size:2rem;letter-spacing:-.02em;margin:0 0 14px;}
@@ -88,6 +89,23 @@ table.t td{padding:8px 4px;border-top:1px solid var(--line);}
 """
 st.markdown(CSS, unsafe_allow_html=True)
 
+TINT = {  # light glow, page base, accent, border line
+    "idle": ("#cfe0ff", "#f3f6fb", "#2563eb", "#dbe3ef"),
+    "high": ("#fecaca", "#fff1f1", "#dc2626", "#fca5a5"),
+    "review": ("#fde68a", "#fffbeb", "#d97706", "#fcd34d"),
+    "low": ("#bbf7d0", "#f0fdf4", "#16a34a", "#86efac"),
+}
+
+
+def tint(level):
+    a, b, acc, line = TINT[level]
+    return (f"<style>.stApp{{--accent:{acc};--blue:{acc};--line:{line};"
+            f"background:radial-gradient(ellipse at 50% 12%,{a},transparent 58%),{b}!important;}}</style>")
+
+
+tint_slot = st.empty()
+tint_slot.markdown(tint("idle"), unsafe_allow_html=True)
+
 
 @st.cache_resource
 def load_model():
@@ -102,10 +120,10 @@ def flat(html: str) -> str:
 
 
 PAL = {
-    "idle": ("#dbeafe", "#2563eb", "#1e3a8a", "rgba(37,99,235,.55)"),
-    "high": ("#fecaca", "#dc2626", "#7f1d1d", "rgba(220,38,38,.5)"),
-    "review": ("#fde68a", "#f59e0b", "#78350f", "rgba(245,158,11,.5)"),
-    "low": ("#bbf7d0", "#16a34a", "#14532d", "rgba(22,163,74,.5)"),
+    "idle": ("#60a5fa", "#1d4ed8", "#0f172a", "rgba(37,99,235,.5)"),
+    "high": ("#f87171", "#b91c1c", "#450a0a", "rgba(220,38,38,.5)"),
+    "review": ("#fbbf24", "#b45309", "#431407", "rgba(245,158,11,.5)"),
+    "low": ("#4ade80", "#15803d", "#052e16", "rgba(22,163,74,.5)"),
 }
 LEVELS = {
     "high": ("High risk", "#dc2626", "Strong scam signs found. Do not share personal details or pay any fee."),
@@ -128,9 +146,9 @@ def stage(mode="idle", n=7, word="Ready when you are", color="#2563eb",
     <div class="stage{' scan' if mode == 'scan' else ''}" style="--c1:{c1};--c2:{c2};--c3:{c3};--glow:{glow}">
     <h1 class="headline">Spot fake jobs before they spot you.</h1>
     <div class="sub">A supervised ML model and ten scam checks read the posting for you.</div>
-    <div class="orb"></div>
-    <div class="ring" style="--s:calc(var(--o) * 2.1);--t:rotateX(74deg) rotateZ(-20deg);--d:22s"><div class="spin">{beads(n1, 1.05)}</div></div>
-    <div class="ring" style="--s:calc(var(--o) * 1.7);--t:rotateX(74deg) rotateZ(24deg);--d:30s;--dir:reverse"><div class="spin">{beads(n2, .85)}</div></div>
+    <div class="scene"><div class="orb"></div>
+    <div class="ring" style="--s:calc(var(--o) * 2.1);--t:rotateX(68deg) rotateZ(-20deg);--d:22s"><div class="spin">{beads(n1, 1.05)}</div></div>
+    <div class="ring" style="--s:calc(var(--o) * 1.7);--t:rotateX(68deg) rotateZ(24deg);--d:30s;--dir:reverse"><div class="spin">{beads(n2, .85)}</div></div></div>
     <div class="vbox" style="--vc:{color}"><div class="verdict">{word}</div><div class="vsub">{sub}</div>{meter}</div>
     </div>""")
 
@@ -318,12 +336,14 @@ if go:
     s = st.session_state
     warn_color = "#d97706"
     if is_junk(s.desc):
+        tint_slot.markdown(tint("review"), unsafe_allow_html=True)
         stage_slot.markdown(stage("review", 3, "Add a real description", warn_color,
                                   "Write a few sentences about the role, duties and requirements."),
                             unsafe_allow_html=True)
         st.stop()
     err, has_salary, salary_month = check_salary(s.cur, s.smin, s.smax, s.per)
     if err:
+        tint_slot.markdown(tint("review"), unsafe_allow_html=True)
         stage_slot.markdown(stage("review", 3, "Check the salary", warn_color, err), unsafe_allow_html=True)
         st.stop()
 
@@ -375,5 +395,6 @@ if go:
 
     sig_slot.markdown(signals([(LABELS[i], c[0], c[1]) for i, c in enumerate(checks)]), unsafe_allow_html=True)
     stage_slot.markdown(stage(level, max(3, flagged), word, color, sub, pct), unsafe_allow_html=True)
+    tint_slot.markdown(tint(level), unsafe_allow_html=True)
     s.checked += 1
     tiles_slot.markdown(tiles(s.checked), unsafe_allow_html=True)
